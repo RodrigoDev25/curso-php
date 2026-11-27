@@ -1,0 +1,66 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background: #ffffff;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #222;
+    line-height: 1.9;
+    max-width: 420px;
+    margin: 80px auto;
+    padding: 32px;
+    border: 1px solid #0c0c0c;
+    border-radius: 10px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eee;
+}
+
+h3 {
+    font-size: 20;
+    font-weight: bolder;
+    color: black;
+}
+
+/* Links que envolvem os botões */
+.botao-php {
+    display: inline-block;
+    margin: 0 4px 12px;
+    text-decoration: none;
+}
+
+/* Botões */
+.botao-php button {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 8px 18px;
+    color: #222;
+    background: #fff;
+    border: 1px solid #0c0c0c;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.botao-php button:hover {
+    background: #0c0c0c;
+    color: #fff;
+}
+
+.botao-php button:active {
+    transform: translateY(1px);
+}
