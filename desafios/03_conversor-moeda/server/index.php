@@ -1,26 +1,33 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Moeda Convertida</title>
 </head>
+
 <body>
     <h1>Moeda Convertida</h1>
 
     <?php
+        $vCotacao = 6; //cotação vista no Google
+        $real = !empty($_POST["valor"]) ? $_POST["valor"] : 0; //valor em Real
+        $dolar = $real / $vCotacao; //valor em Dolar
 
-$vMoeda = 0;
-$real = 120;
-$dolar = 0;
-//Argumentos: país - Numero a ser formatado - sigla da moeda 
-$padraoX = numfmt_create("pt-BR", NumberFormatter::CURRENCY);
+        // Convertendo para o padrão monetário brasileiro. Função numfmt dentro da biblioteca intl:
+        //--Argumentos: país - Numero a ser formatado - sigla da moeda 
+        $padraoX = numfmt_create("pt-BR", NumberFormatter::CURRENCY);
+        //--Argumentos: Variavel padrão - valor - moeda 
+        $real = numfmt_format_currency($padraoX, $real, "BRL");
+        $vCotacao = numfmt_format_currency($padraoX, $vCotacao, "BRL");
+        $dolar = numfmt_format_currency($padraoX, $dolar, "USD");
 
-
-//Argumentos: Variavel padrão - valor - moeda 
-echo numfmt_format_currency($padraoX, $real, "BRL" );
-
-
-?>
+        echo "Cotação do Dolar hoje é de " . $vCotacao . "<br>";
+        echo "Tenho " . $real . "<br>";
+        echo "Convertido em Dolar fica " . $dolar . "<br>";
+    ?>
+    <a href="../"> <button>Voltar</button> </a>
 </body>
+
 </html>
