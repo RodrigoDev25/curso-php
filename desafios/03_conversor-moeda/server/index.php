@@ -11,7 +11,18 @@
     <h1>Moeda Convertida</h1>
 
     <?php
-        $vCotacao = 6; //cotação vista no Google
+
+        $inicio = date('m-d-Y', strtotime("- 7 days"));//captura 7 dias atras
+        $fim = date('m-d-Y'); //captura data de hoje
+
+        // Endereço de api da pagina (json) salva em variavel
+        $url = 'https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial=\''. $inicio .'\'&@dataFinalCotacao=\''. $fim .'\'&$top=1&$format=json&$select=cotacaoCompra';
+
+        // Busca dados em formato JSON na variavel
+        $dados = json_decode(file_get_contents($url), true);
+
+        $vCotacao = $dados["value"][0]["cotacaoCompra"]; //cotação api 
+
         $real = !empty($_POST["valor"]) ? $_POST["valor"] : 0; //valor em Real
         $dolar = $real / $vCotacao; //valor em Dolar
 
