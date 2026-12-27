@@ -10,14 +10,14 @@
 
 <body>
     <?php
-    $number = !empty($_POST["numero"]) ? $_POST["numero"] : "Número não enviado";
+    $number = !empty($_POST["numero"]) ? $_POST["numero"] : 0;
 
     echo "<h1>Resultado Final </h1>";
 
     if ($number == "Número não enviado") {
         echo "Número não enviado";
     } else {
-        echo "O número enviado é $number <br> Seu sucesso é " . $number + 1 . ".<br> Seu antecessor é " . $number - 1;
+        echo "O número enviado é $number <br> Seu sucesso é " . $number + 1 . ".<br> Seu antecessor é " . $number - 1 . ".";
     }
     echo "<br>";
     ?>
