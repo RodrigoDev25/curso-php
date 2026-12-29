@@ -1,7 +1,7 @@
 /* Import fonte Google Fonts */
 @import url('https://googleapis.com');
 
-/* Reset  */
+/* Reset */
 * {
     margin: 0;
     padding: 0;
@@ -9,7 +9,7 @@
     font-family: 'Poppins', sans-serif;
 }
 
-/* Fundo dgradiente */
+/* Fundo gradiente */
 body {
     min-height: 100vh;
     display: flex;
@@ -18,20 +18,21 @@ body {
     align-items: center;
     background: radial-gradient(circle at top left, #1e1b4b, #0f172a, #020617);
     color: #f8fafc;
-    padding: 20px;
+    padding: 40px 20px;
     position: relative;
-    overflow: hidden;
+    overflow-x: hidden;
 }
 
 body::before,
 body::after {
     content: '';
-    position: absolute;
+    position: fixed;
     width: 320px;
     height: 320px;
     border-radius: 50%;
     filter: blur(90px);
     z-index: 0;
+    pointer-events: none;
     animation: flutuar 8s infinite alternate ease-in-out;
 }
 
@@ -63,15 +64,15 @@ h1 {
     color: transparent;
     -webkit-text-fill-color: transparent;
     text-transform: uppercase;
-
 }
 
 section {
     position: relative;
+    margin-bottom: 20px;
     z-index: 1;
     width: 100%;
-    max-width: 420px;
-    padding: 40px 35px;
+    max-width: 720px;
+    padding: 35px;
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -83,6 +84,23 @@ section {
 
 section:hover {
     transform: translateY(-4px);
+}
+
+h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #a5b4fc;
+    margin-bottom: 12px;
+}
+
+pre {
+    font-family: monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-x: auto;
 }
 
 form {
