@@ -9,89 +9,96 @@
 </head>
 
 <body>
+
     <h1>Superglobais</h1>
 
-    <section>
+    <?php 
+    setcookie ("dia-da-semana", "segunda", time() + 3600); 
+    session_start();
+    $_SESSION["teste"] = "Session-Funcionando";
+    ?>
+//-------
+       <section>
         <pre>
     <?php
     echo "<h2>Superglobal GET</h2>";
-    var_dump($_GET)
+    var_dump($_GET);
     ?>
     </pre>
     </section>
-
+//------
     <section>
         <pre>
     <?php
     echo "<h2>Superglobal POST</h2>";
-    var_dump($_POST)
+    var_dump($_POST);
     ?>
     </pre>
     </section>
-
+//-------
     <section>
         <pre>
     <?php
     echo "<h2>Superglobal REQUEST</h2>";
-    var_dump($_REQUEST)
+    var_dump($_REQUEST);
     ?>
     </pre>
     </section>
-
+//--------
      <section>
         <pre>
     <?php
     echo "<h2>Superglobal COOKIE</h2>";
-    var_dump($_COOKIE)
+    var_dump($_COOKIE);
     ?>
     </pre>
     </section>
-
+//-------
      <section>
         <pre>
     <?php
     echo "<h2>Superglobal FILES</h2>";
-    var_dump($_FILES)
+    var_dump($_FILES);
     ?>
     </pre>
     </section>
-
+//------
      <section>
         <pre>
     <?php
-    echo "<h2>Superglobal SESSION)</h2>";
-    var_dump($_SESSION)
+    echo "<h2>Superglobal SESSION</h2>";
+    var_dump($_SESSION);
     ?>
     </pre>
     </section>
-
+//------
      <section>
         <pre>
     <?php
     echo "<h2>Superglobal ENV</h2>";
-    var_dump($_ENV)
+    var_dump($_ENV);
     ?>
     </pre>
     </section>
-
+//------
      <section>
         <pre>
     <?php
-    echo "<h2>Superglobal SERVER/h2>";
-    var_dump($_SERVER)
+    echo "<h2>Superglobal SERVER</h2>";
+    var_dump($_SERVER);
     ?>
     </pre>
     </section>
-
+//-------
      <section>
         <pre>
     <?php
     echo "<h2>Superglobal GLOBALS</h2>";
-    var_dump($GLOBALS)
+    var_dump($GLOBALS);
     ?>
     </pre>
     </section>
-
+//--------
 
 
 </body>
